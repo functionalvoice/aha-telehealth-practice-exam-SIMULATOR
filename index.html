@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AHA Telehealth Certification Practice Exam (Sample)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f5fb;
+      color: #222;
+    }
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px 20px 28px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #e0e7ff;
+    }
+    .pill span {
+      font-weight: 600;
+    }
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+    .question-number {
+      font-weight: 600;
+      color: #111827;
+    }
+    .question-text {
+      font-size: 1.02rem;
+      margin-bottom: 16px;
+    }
+    .choices {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .choice {
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      padding: 8px 10px;
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      cursor: pointer;
+      background: #f9fafb;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .choice:hover {
+      border-color: #4f46e5;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.08);
+    }
+    .choice input[type="radio"] {
+      margin-top: 2px;
+    }
+    .choice-label {
+      font-size: 0.96rem;
+    }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+    .btn-primary {
+      background: #4f46e5;
+      color: white;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+    }
+    .btn-primary:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #4b5563;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .btn-ghost:hover {
+      background: #f3f4f6;
+    }
+    .progress {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+    .progress-bar-wrapper {
+      margin-top: 6px;
+      width: 100%;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 6px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #4f46e5, #6366f1);
+      transition: width 0.2s ease;
+    }
+    .results {
+      margin-top: 20px;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 16px;
+      display: none;
+    }
+    .results h2 {
+      font-size: 1.2rem;
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+    .score-line {
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-left: 4px;
+    }
+    .tag-pass {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .tag-remediate {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .review-list {
+      margin-top: 10px;
+      display: grid;
+      gap: 10px;
+    }
+    .review-item {
+      border-radius: 10px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .review-item h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+    }
+    .review-meta {
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+    .note {
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin-top: 8px;
+    }
+    @media (max-width: 600px) {
+      .card {
+        padding: 18px 14px 22px;
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <h1>AHA Telehealth Certification Practice Exam</h1>
+      <p class="subtitle">
+        Sample 10-question quiz. After you submit, you will see your score and a targeted review of anything you missed, with rationales and study-guide page references.
+      </p>
+
+      <div class="pill-row">
+        <div class="pill"><span>✅</span> 10 questions</div>
+        <div class="pill"><span>✅</span> Instant scoring</div>
+        <div class="pill"><span>✅</span> Rationale + page numbers</div>
+      </div>
+
+      <div id="question-block">
+        <div class="question-header">
+          <div><span class="question-number" id="question-number"></span></div>
+          <div class="progress" id="progress-text"></div>
+        </div>
+        <div class="question-text" id="question-text"></div>
+        <form id="choices-form">
+          <div class="choices" id="choices-container"></div>
+        </form>
+        <div class="nav-row">
+          <button type="button" class="btn btn-secondary" id="prev-btn">← Previous</button>
+          <div style="flex: 1"></div>
+          <button type="button" class="btn btn-ghost" id="reset-btn">Clear answer</button>
+          <button type="button" class="btn btn-primary" id="next-btn">Next →</button>
+          <button type="button" class="btn btn-primary" id="submit-btn" style="display: none;">Submit exam</button>
+        </div>
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="results" id="results">
+        <h2>Your results</h2>
+        <p class="score-line" id="score-line"></p>
+        <div id="pass-tag"></div>
+        <div class="review-list" id="review-list"></div>
+        <p class="note">
+          Page numbers refer to the AHA Telehealth Certification Study Guide. Use them as a checklist when you go back to review content.
+        </p>
+        <button type="button" class="btn btn-secondary" id="retake-btn" style="margin-top: 10px;">Retake this exam</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Customize these questions to match your study guide.
+    const questions = [
+      {
+        text: "Which of the following is the best first step to verify a patient’s identity at the start of a telehealth visit?",
+        choices: [
+          "Ask the patient to confirm their email address.",
+          "Ask the patient to state their full name and date of birth.",
+          "Ask the patient to turn on their camera.",
+          "Ask the patient to read the name on their insurance card."
+        ],
+        correctIndex: 1,
+        rationale: "Standard telehealth protocols recommend confirming at least two patient identifiers (commonly full name and date of birth) at the start of the visit.",
+        pageRef: "p. 12"
+      },
+      {
+        text: "Before beginning a telehealth encounter, which action best supports patient privacy and HIPAA compliance?",
+        choices: [
+          "Asking the patient to sign off on social media.",
+          "Confirming that both clinician and patient are in a private space where others cannot overhear.",
+          "Reminding the patient that the visit will be brief.",
+          "Asking the patient to mute their microphone."
+        ],
+        correctIndex: 1,
+        rationale: "Ensuring that both you and the patient are in a private location is critical to protecting PHI and maintaining HIPAA compliance.",
+        pageRef: "p. 18"
+      },
+      {
+        text: "Which patient symptom most clearly requires escalation to in-person or emergency care rather than routine telehealth management?",
+        choices: [
+          "Intermittent tension headache for 3 days.",
+          "New-onset unilateral weakness and slurred speech.",
+          "Seasonal allergy symptoms.",
+          "Stable chronic low back pain."
+        ],
+        correctIndex: 1,
+        rationale: "New focal neurologic deficits (e.g., unilateral weakness, slurred speech) are red-flag symptoms concerning for stroke and warrant immediate emergency evaluation.",
+        pageRef: "p. 41"
+      },
+      {
+        text: "What is the most appropriate way to document limitations of a telehealth physical exam?",
+        choices: [
+          "Omit physical exam findings entirely.",
+          "Document only what would have been done in-person.",
+          "Clearly state which exam elements were performed virtually and note any limitations.",
+          "Use a standard in-person exam template without changes."
+        ],
+        correctIndex: 2,
+        rationale: "Telehealth documentation should reflect which exam components were performed via video/remote assessment and explicitly note limitations compared with in-person care.",
+        pageRef: "p. 27"
+      },
+      {
+        text: "A patient has unstable internet during a video visit. What is the best next step to preserve continuity of care?",
+        choices: [
+          "End the visit and ask the patient to reschedule.",
+          "Continue the visit with audio only if clinically appropriate and safe.",
+          "Ask the patient to drive to the clinic immediately.",
+          "Switch to texting within the platform for all clinical decision-making."
+        ],
+        correctIndex: 1,
+        rationale: "If video fails, continuing with audio-only telehealth may be appropriate when it still allows safe clinical decision-making and is permitted by policy and payer rules.",
+        pageRef: "p. 34"
+      },
+      {
+        text: "Which of the following best describes 'informed consent' for telehealth?",
+        choices: [
+          "Patient’s verbal agreement at the end of the visit.",
+          "Providing written instructions after the visit.",
+          "Explaining the nature, risks, benefits, and alternatives of telehealth and documenting the patient’s agreement.",
+          "Having the patient sign the clinic’s financial policy."
+        ],
+        correctIndex: 2,
+        rationale: "Informed consent for telehealth includes explaining the modality, risks, benefits, alternatives, and any limitations, and documenting that the patient agreed.",
+        pageRef: "p. 15"
+      },
+      {
+        text: "Which scenario most clearly represents an appropriate use of asynchronous (store-and-forward) telehealth?",
+        choices: [
+          "Real-time video evaluation of chest pain.",
+          "Uploading dermatologic photos with a detailed history for later review by a provider.",
+          "Live video-based behavioral health visit.",
+          "Phone triage for acute shortness of breath."
+        ],
+        correctIndex: 1,
+        rationale: "Store-and-forward is well suited for conditions like dermatology where images and history can be reviewed and responded to asynchronously.",
+        pageRef: "p. 52"
+      },
+      {
+        text: "When prescribing controlled substances via telehealth, what is most important to verify first?",
+        choices: [
+          "The patient’s preferred pharmacy’s hours.",
+          "Current promotional discounts at local pharmacies.",
+          "Regulatory and organizational policies regarding controlled substances in telehealth.",
+          "The patient’s insurance deductible."
+        ],
+        correctIndex: 2,
+        rationale: "Prescribing controlled substances via telehealth is highly regulated. Clinicians must follow federal, state, and organizational policies before prescribing.",
+        pageRef: "p. 63"
+      },
+      {
+        text: "Which communication strategy best supports rapport and clarity during a video visit?",
+        choices: [
+          "Typing notes while the patient is speaking without looking at the camera.",
+          "Speaking quickly to maximize the visit time.",
+          "Using plain language, summarizing key points, and checking for understanding.",
+          "Using only medical terminology to sound professional."
+        ],
+        correctIndex: 2,
+        rationale: "Plain language, teach-back, and periodic summaries help ensure patient understanding and strengthen rapport in telehealth.",
+        pageRef: "p. 22"
+      },
+      {
+        text: "At the close of a telehealth visit, which action best supports safe follow-up?",
+        choices: [
+          "Ending the call as soon as the main concern is addressed.",
+          "Telling the patient to call back if anything changes without specifics.",
+          "Reviewing an explicit safety-net plan, follow-up timeline, and how to seek urgent or emergent care.",
+          "Scheduling another telehealth visit in one year."
+        ],
+        correctIndex: 2,
+        rationale: "A clear safety-net and follow-up plan is essential for safe telehealth care, including when to seek urgent or emergent in-person care.",
+        pageRef: "p. 30"
+      }
+    ];
+
+    let currentIndex = 0;
+    const answers = new Array(questions.length).fill(null);
+
+    const qNumberEl = document.getElementById("question-number");
+    const qTextEl = document.getElementById("question-text");
+    const choicesContainer = document.getElementById("choices-container");
+    const progressTextEl = document.getElementById("progress-text");
+    const progressBarEl = document.getElementById("progress-bar");
+
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    const resetBtn = document.getElementById("reset-btn");
+
+    const resultsEl = document.getElementById("results");
+    const scoreLineEl = document.getElementById("score-line");
+    const passTagEl = document.getElementById("pass-tag");
+    const reviewListEl = document.getElementById("review-list");
+    const retakeBtn = document.getElementById("retake-btn");
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const total = questions.length;
+      qNumberEl.textContent = `Question ${currentIndex + 1} of ${total}`;
+      qTextEl.textContent = q.text;
+      progressTextEl.textContent = `Answered ${answers.filter(a => a !== null).length} / ${total}`;
+      progressBarEl.style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      choicesContainer.innerHTML = "";
+      q.choices.forEach((choiceText, i) => {
+        const id = `q${currentIndex}-choice-${i}`;
+        const wrapper = document.createElement("label");
+        wrapper.className = "choice";
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "choice";
+        input.value = i;
+        input.id = id;
+        if (answers[currentIndex] === i) {
+          input.checked = true;
+        }
+
+        const span = document.createElement("span");
+        span.className = "choice-label";
+        span.textContent = choiceText;
+
+        wrapper.appendChild(input);
+        wrapper.appendChild(span);
+        choicesContainer.appendChild(wrapper);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+
+      // Show "Submit" on last question, "Next" otherwise
+      if (currentIndex === total - 1) {
+        nextBtn.style.display = "none";
+        submitBtn.style.display = "inline-flex";
+      } else {
+        nextBtn.style.display = "inline-flex";
+        submitBtn.style.display = "none";
+      }
+    }
+
+    function captureAnswer() {
+      const selected = document.querySelector('input[name="choice"]:checked');
+      if (selected) {
+        answers[currentIndex] = Number(selected.value);
+      }
+    }
+
+    prevBtn.addEventListener("click", () => {
+      captureAnswer();
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      captureAnswer();
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      answers[currentIndex] = null;
+      renderQuestion();
+    });
+
+    submitBtn.addEventListener("click", () => {
+      captureAnswer();
+      showResults();
+    });
+
+    retakeBtn.addEventListener("click", () => {
+      for (let i = 0; i < answers.length; i++) {
+        answers[i] = null;
+      }
+      currentIndex = 0;
+      resultsEl.style.display = "none";
+      document.getElementById("question-block").style.display = "block";
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function showResults() {
+      const total = questions.length;
+      let correctCount = 0;
+      const missed = [];
+
+      questions.forEach((q, index) => {
+        const userAnswer = answers[index];
+        if (userAnswer === q.correctIndex) {
+          correctCount++;
+        } else {
+          missed.push({ index, question: q, userAnswer });
+        }
+      });
+
+      const percent = Math.round((correctCount / total) * 100);
+      scoreLineEl.textContent = `You answered ${correctCount} out of ${total} questions correctly (${percent}%).`;
+
+      passTagEl.innerHTML = "";
+      const tag = document.createElement("span");
+      tag.className = "tag " + (percent >= 80 ? "tag-pass" : "tag-remediate");
+      tag.textContent = percent >= 80 ? "Suggested passing score met (≥ 80%)" : "Suggested remediation needed (< 80%)";
+      passTagEl.appendChild(tag);
+
+      reviewListEl.innerHTML = "";
+      if (missed.length === 0) {
+        const done = document.createElement("p");
+        done.textContent = "Excellent work — you did not miss any questions on this attempt.";
+        reviewListEl.appendChild(done);
+      } else {
+        missed.forEach((item) => {
+          const { index, question, userAnswer } = item;
+          const div = document.createElement("div");
+          div.className = "review-item";
+
+          const title = document.createElement("h3");
+          title.textContent = `Question ${index + 1}`;
+          div.appendChild(title);
+
+          const qText = document.createElement("div");
+          qText.textContent = question.text;
+          div.appendChild(qText);
+
+          const your = document.createElement("div");
+          your.innerHTML = "<strong>Your answer:</strong> " + (userAnswer !== null ? question.choices[userAnswer] : "<em>No answer selected</em>");
+          div.appendChild(your);
+
+          const correct = document.createElement("div");
+          correct.innerHTML = "<strong>Correct answer:</strong> " + question.choices[question.correctIndex];
+          div.appendChild(correct);
+
+          const rationale = document.createElement("div");
+          rationale.innerHTML = "<strong>Rationale:</strong> " + question.rationale;
+          div.appendChild(rationale);
+
+          const meta = document.createElement("div");
+          meta.className = "review-meta";
+          meta.textContent = "Study Guide reference: " + question.pageRef;
+          div.appendChild(meta);
+
+          reviewListEl.appendChild(div);
+        });
+      }
+
+      document.getElementById("question-block").style.display = "none";
+      resultsEl.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Initialize
+    renderQuestion();
+  </script>
+</body>
+</html>
